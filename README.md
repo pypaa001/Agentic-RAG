@@ -68,15 +68,21 @@ Please do not include the text inside the "()" when you run the RAG.
 There are three questions for each paper
 
 1.(Methods) What theoretical framework and experimental setup do the authors use to establish a lower bound on the embedding dimension required to represent all top-k document subsets?
+
 2.(Results) How do Gemini Embed and Qwen3 Embed score on the LIMIT benchmark (Recall@100), and what does their performance reveal about the role of embedding dimensionality?
+
 3.(Limitations) What does the paper acknowledge about the inability to extend its theoretical guarantees to multi-vector or non-single-vector retrieval architectures?
 
 4.(Methods) What three metrics do the authors use to evaluate how faithfully embedding models encode scalar numerical values, and how are these metrics defined?
+
 5.(Results) How does linear reconstruction quality (R²) change across models as decimal precision increases, and which model family degrades most severely with mixed-sign inputs?
+
 6.(Limitations) What does the consistently low PCA explained variance (below 40%) imply about the structure of embedding spaces, and what limitations does this place on using these models for numerical reasoning tasks?
 
 7.(Methods) How does HyDE decompose the dense retrieval problem into two sub-tasks, and what roles do the instruction-following language model and the contrastive encoder each play?
+
 8.(Results) How does HyDE compare to supervised baselines like ContrieverFT on TREC DL19/DL20, and on which metrics does it fall short?
+
 9.(Limitations) What challenges does the multilingual setting expose in the HyDE framework, and what does the paper hypothesize as the root cause of the performance gap relative to fine-tuned models?
 
 # Answers
@@ -167,8 +173,4 @@ better on FiQA and DBPedia datasets, which involve retrieval of financial posts 
 The multilingual setting in HyDE exposes several challenges primarily related to training saturation and under-training across different languages. Specifically, the small-sized contrastive encoder becomes saturated as the number of languages increases, limiting its effectiveness (Conneau et al., 2020; Izacard et al., 2021). In contrast, the high-capacity generative LLM faces an issue of being under-trained for languages with fewer resources compared to English or French (Hoffmann et al., 2022). This combination of encoder saturation and generative model under-training poses difficulties for HyDE in multilingual retrieval settings (2212.10496v1.pdf, p.6).
 
 Regarding the performance gap relative to fine-tuned models, the paper hypothesizes that the root cause lies in the under-training of non-English languages in both the pre-training and instruction learning stages. Although HyDE uses similar contrastive encoders as fine-tuned models like mContrieverFT, non-English languages have not been sufficiently represented or trained in these stages, leading to the observed performance margin (2212.10496v1.pdf, p.6).
-
-
-# Any additional comments (optional)
-
 
