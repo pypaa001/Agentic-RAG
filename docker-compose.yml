@@ -1,0 +1,55 @@
+services:
+
+  # ── Langfuse ──────────────────────────────────────────────────────────────────
+  langfuse-db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: langfuse
+      POSTGRES_DB: langfuse
+    volumes:
+      - langfuse_db:/var/lib/postgresql/data
+
+  langfuse:
+    image: langfuse/langfuse:2
+    restart: unless-stopped
+    depends_on:
+      - langfuse-db
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://langfuse:langfuse@langfuse-db:5432/langfuse
+      NEXTAUTH_SECRET: changeme-use-a-long-random-string
+      NEXTAUTH_URL: http://localhost:3000
+      SALT: changeme-another-random-string
+
+  # ── Indexer ───────────────────────────────────────────────────────────────────
+  indexer:
+    build: .
+    image: rag-swarm:latest
+    command: python indexer.py --pdf_dir /data/papers --index_dir /data/faiss_index
+    volumes:
+      - ./papers:/data/papers:ro
+      - faiss_index:/data/faiss_index
+      - hf_cache:/root/.cache/huggingface
+
+  # ── Query (interactive) ───────────────────────────────────────────────────────
+  query:
+    build: .
+    image: rag-swarm:latest
+    command: python query.py --index_dir /data/faiss_index
+    stdin_open: true
+    tty: true
+    env_file: .env
+    depends_on:
+      - langfuse
+    volumes:
+      - faiss_index:/data/faiss_index
+      - hf_cache:/root/.cache/huggingface
+      - ./agents.yaml:/home/appuser/app/agents.yaml:ro
+
+volumes:
+  faiss_index:
+  hf_cache:
+  langfuse_db:

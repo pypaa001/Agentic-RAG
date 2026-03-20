@@ -1,0 +1,6 @@
+.env
+faiss_index/
+.venv/
+__pycache__/
+*.pyc
+langfuse_db/
